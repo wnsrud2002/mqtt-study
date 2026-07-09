@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "debug mqtt",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/mqtt",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "build"
+    }
+  ]
+}

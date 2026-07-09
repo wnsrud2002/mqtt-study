@@ -1,0 +1,26 @@
+title: mqtt-study
+description: MQTT 3.1.1을 라이브러리 없이 C로 직접 구현하며 배우는 2주 기록
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+color_scheme: dark
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "GitHub":
+    - "https://github.com/wnsrud2002/mqtt-study"
+aux_links_new_tab: true
+
+nav_external_links:
+  - title: MQTT 3.1.1 스펙 (OASIS)
+    url: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html
+
+footer_content: "MIT License"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

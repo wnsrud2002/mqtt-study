@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "broker",
+      "type": "shell",
+      "command": "./scripts/broker.sh",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "mqtt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "sub",
+      "type": "shell",
+      "command": "mosquitto_sub -h 127.0.0.1 -t '${input:topic}' -q ${input:qos} -v -i sub",
+      "presentation": { "panel": "dedicated", "group": "mqtt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pub",
+      "type": "shell",
+      "command": "mosquitto_pub -h 127.0.0.1 -t '${input:topic}' -m '${input:payload}' -q ${input:qos} -d -i pub",
+      "presentation": { "panel": "dedicated", "group": "mqtt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "mkdir -p build && clang -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined src/*.c -o build/mqtt",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    }
+  ],
+  "inputs": [
+    { "id": "topic", "type": "promptString", "description": "토픽", "default": "home/temp" },
+    { "id": "payload", "type": "promptString", "description": "메시지", "default": "23.5" },
+    { "id": "qos", "type": "pickString", "description": "QoS", "options": ["0", "1", "2"], "default": "0" }
+  ]
+}

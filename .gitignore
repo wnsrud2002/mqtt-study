@@ -1,0 +1,14 @@
+build/
+*.o
+*.dSYM/
+.DS_Store
+mosquitto.db
+*.pcapng
+.cache/
+compile_commands.json
+
+# jekyll
+docs/_site/
+docs/.jekyll-cache/
+docs/Gemfile.lock
+docs/vendor/
